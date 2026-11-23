@@ -1,9 +1,15 @@
 import { Router } from "express";
-import { crearNota, listarNotas, obtenerNota, actualizarNota, eliminarNota } from "../constrollers/nota.controller.js";
-import { validarCrearNota, validarActualizarNota, validarNotaId } from "../validators/nota.validator.js";
+import { notaController } from "../controllers/nota.controller.js";
+import {
+  validarCrearNota,
+  validarActualizarNota,
+  validarNotaId,
+} from "../validators/nota.validator.js";
+
 export const notaRouter = Router();
-notaRouter.post("/", validarCrearNota, crearNota);
-notaRouter.get("/", listarNotas);
-notaRouter.get("/:id", validarNotaId, obtenerNota);
-notaRouter.patch("/:id", validarNotaId, validarActualizarNota, actualizarNota);
-notaRouter.delete("/:id", validarNotaId, eliminarNota);
+
+notaRouter.post("/", validarCrearNota, notaController.create);
+notaRouter.get("/", notaController.list);
+notaRouter.get("/:id", validarNotaId, notaController.getById);
+notaRouter.patch("/:id", validarNotaId, validarActualizarNota, notaController.update);
+notaRouter.delete("/:id", validarNotaId, notaController.delete);
