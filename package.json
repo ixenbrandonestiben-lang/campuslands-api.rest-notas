@@ -1,20 +1,20 @@
 {
   "name": "campuslands-api.rest-notas",
   "version": "1.0.0",
-  "description": "",
-  "main": "server.js",
+  "description": "API REST de notas construida con Node.js, Express 5 y MySQL siguiendo arquitectura MVC orientada a objetos.",
+  "main": "src/server.js",
+  "type": "module",
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js"
   },
+  "keywords": ["api", "rest", "express", "mysql", "mvc"],
+  "author": "Estiben Ixén",
+  "license": "ISC",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ixenbrandonestiben-lang/campuslands-api.rest-notas.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
   "bugs": {
     "url": "https://github.com/ixenbrandonestiben-lang/campuslands-api.rest-notas/issues"
   },
