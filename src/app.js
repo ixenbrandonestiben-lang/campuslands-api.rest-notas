@@ -1,7 +1,7 @@
 import express from "express";
 import cookieParser from "cookie-parser";
 import { notaRouter } from "./routes/nota.routes.js";
-import { notFoundHandler, errorHandler } from "./middlewares/error.middleware.js";
+import { notFoundHandler, errorHandler } from "./middlewares/error.middleware..js";
 
 const API_VERSION = "1.0.0";
 
