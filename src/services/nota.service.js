@@ -1,62 +1,31 @@
-import { pool } from "../config/db.js";
+import { NotaModel } from "../models/nota.model.js";
+import { NotFoundError } from "../errors/app-error.js";
 
-export const notaService = {
-  crear: async (datos) => {
-    const { titulo, contenido, categoria } = datos;
-    const [result] = await pool.query(
-      "INSERT INTO notas (titulo, contenido, categoria) VALUES (?, ?, ?)",
-      [titulo, contenido, categoria]
-    );
-    const [rows] = await pool.query("SELECT * FROM notas WHERE id = ?", [result.insertId]);
-    return rows[0];
-  },
+export class NotaService {
+  async create(dto) {
+    return NotaModel.create(dto);
+  }
 
-  listar: async () => {
-    const [rows] = await pool.query("SELECT * FROM notas ORDER BY createdAt DESC");
-    return rows;
-  },
+  async list() {
+    return NotaModel.findAll();
+  }
 
-  buscarPorId: async (id) => {
-    const [rows] = await pool.query("SELECT * FROM notas WHERE id = ?", [id]);
-    return rows[0] || null;
-  },
+  async getById(id) {
+    const nota = await NotaModel.findById(id);
+    if (!nota) throw new NotFoundError("Nota");
+    return nota;
+  }
 
-  actualizar: async (id, datos) => {
-    const campos = [];
-    const valores = [];
+  async update(id, dto) {
+    const nota = await NotaModel.update(id, dto);
+    if (!nota) throw new NotFoundError("Nota");
+    return nota;
+  }
 
-    if (datos.titulo !== undefined) {
-      campos.push("titulo = ?");
-      valores.push(datos.titulo);
-    }
-    if (datos.contenido !== undefined) {
-      campos.push("contenido = ?");
-      valores.push(datos.contenido);
-    }
-    if (datos.categoria !== undefined) {
-      campos.push("categoria = ?");
-      valores.push(datos.categoria);
-    }
+  async delete(id) {
+    const deleted = await NotaModel.delete(id);
+    if (!deleted) throw new NotFoundError("Nota");
+  }
+}
 
-    if (campos.length === 0) {
-      return await notaService.buscarPorId(id);
-    }
-
-    valores.push(id);
-    const [result] = await pool.query(
-      `UPDATE notas SET ${campos.join(", ")} WHERE id = ?`,
-      valores
-    );
-
-    if (result.affectedRows === 0) return null;
-    return await notaService.buscarPorId(id);
-  },
-
-  eliminar: async (id) => {
-    const [rows] = await pool.query("SELECT * FROM notas WHERE id = ?", [id]);
-    if (rows.length === 0) return null;
-
-    await pool.query("DELETE FROM notas WHERE id = ?", [id]);
-    return rows[0];
-  },
-};
+export const notaService = new NotaService();
